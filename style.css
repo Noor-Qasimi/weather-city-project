@@ -1,0 +1,1093 @@
+
+/*
+ * تعریف تنظیمات سراسری صفحه و متغیرهای قابل استفاده مجدد در تمام فایل: font-family فونت
+ * اصلی فارسی و فونت‌های جایگزین را تعیین می‌کند؛ color رنگ پیش‌فرض نوشته‌ها و background
+ * رنگ زمینه کلی را مشخص می‌کنند؛ font-synthesis از ساخت مصنوعی وزن یا حالت فونت جلوگیری
+ * می‌کند؛ text-rendering با فعال‌کردن بهینه‌سازی خوانایی، نمایش متن را بهتر می‌کند.
+ * متغیرهای --primary، --muted، --surface، --line و --shadow به‌ترتیب رنگ اصلی، رنگ متن
+ * کم‌رنگ، رنگ سطح کارت‌ها، رنگ خطوط جداکننده و سایه مشترک اجزای رابط را نگه می‌دارند تا
+ * تغییر ظاهر کلی از یک محل ممکن باشد.
+ */
+:root {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: #17243b;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --primary: #2563eb;
+  --muted: #718096;
+  --surface: #ffffff;
+  --line: #e6ebf2;
+  --shadow: 0 18px 50px rgba(27, 47, 79, .08);
+}
+
+/*
+ * اعمال box-sizing: border-box به همه عناصر و شبه‌عناصر؛ در این مدل، padding و border داخل
+ * عرض و ارتفاع تعیین‌شده محاسبه می‌شوند، بنابراین کنترل اندازه اجزا و چیدمان آن‌ها ساده‌تر
+ * و قابل پیش‌بینی‌تر است.
+ */
+* {
+  box-sizing: border-box;
+}
+
+
+/*
+ * تنظیم بدنه اصلی صفحه: margin: 0 فاصله پیش‌فرض مرورگر را حذف می‌کند؛ min-width: 320px
+ * حداقل عرض قابل استفاده را برای صفحه در نمایشگرهای کوچک تعیین می‌کند؛ overflow-x: hidden
+ * از ایجاد نوار پیمایش افقی ناخواسته جلوگیری می‌کند. background ابتدا یک هاله گرادیانی آبی
+ * کم‌رنگ را در قسمت بالای سمت چپ می‌سازد و سپس رنگ یکدست زمینه را زیر آن قرار می‌دهد.
+ */
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(147, 197, 253, .23), transparent 25rem),
+    #f3f6fb;
+}
+
+
+/*
+ * تعیین قاب اصلی محتوای سایت: width با تابع min عرض را حداکثر روی 1120 پیکسل نگه می‌دارد و
+ * در صفحه‌های باریک‌تر، 40 پیکسل از عرض قابل مشاهده را برای حاشیه‌های دو طرف کنار
+ * می‌گذارد. margin: 0 auto قاب را به‌صورت افقی در مرکز صفحه قرار می‌دهد.
+ */
+.page-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+
+/*
+ * چیدمان نوار بالایی سایت: min-height ارتفاع حداقلی 82 پیکسل را تضمین می‌کند؛ display:
+ * flex عناصر داخلی را در یک ردیف قرار می‌دهد؛ align-items آن‌ها را در راستای عمودی وسط‌چین
+ * می‌کند؛ justify-content: space-between دو سمت نوار را از هم دور می‌کند؛ border-bottom یک
+ * خط ظریف برای جداکردن سربرگ از محتوای صفحه می‌سازد.
+ */
+.topbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(148, 163, 184, .22);
+}
+
+/*
+ * تنظیم ظاهر و چیدمان نام یا نشان متنی برند: inline-flex عناصر نشان و نوشته را در یک ردیف
+ * نگه می‌دارد و اجازه می‌دهد خود لینک مانند یک عنصر درون‌خطی رفتار کند؛ align-items آن‌ها
+ * را عمودی وسط‌چین می‌کند؛ gap فاصله بین نشان و نام را می‌سازد؛ color رنگ متن،
+ * text-decoration: none زیرخط لینک را حذف، font-weight وزن ضخیم و font-size اندازه نوشته
+ * برند را تعیین می‌کند.
+ */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #17243b;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+/*
+ * ساخت قاب مربعی آیکون برند: display: grid همراه place-items محتوا را هم افقی و هم عمودی
+ * وسط‌چین می‌کند؛ width و height اندازه 38 در 38 پیکسل را می‌سازند؛ border-radius گوشه‌ها
+ * را گرد می‌کند؛ color رنگ نماد داخل قاب را سفید می‌سازد؛ background گرادیان نارنجی و زرد
+ * ایجاد می‌کند؛ font-size اندازه نماد را تعیین می‌کند.
+ */
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  font-size: 1.35rem;
+}
+
+/*
+ * یکسان‌سازی رنگ متن‌های فرعی در بخش‌های مختلف رابط: این انتخابگر گروهی، رنگ همه توضیحات
+ * سربرگ، متن معرفی، برچسب مکان، نام کشور، برچسب جزئیات، عنوان کوچک پیش‌بینی، یادداشت منبع
+ * داده و پاورقی را از متغیر --muted می‌گیرد تا این نوشته‌ها از محتوای اصلی کم‌رنگ‌تر باشند
+ * و سلسله‌مراتب بصری حفظ شود.
+ */
+.topbar-caption,
+.intro-text,
+.current-location-label,
+.current-country,
+.detail-label,
+.forecast-caption,
+.data-source-note,
+.footer {
+  color: var(--muted);
+}
+
+
+/*
+ * تنظیم بخش معرفی بالای صفحه: padding در بالا و پایین فضای تنفس ایجاد می‌کند و در پایین
+ * فاصله کمتری نسبت به بالای بخش می‌گذارد؛ text-align: center عنوان و توضیحات معرفی را
+ * وسط‌چین می‌کند.
+ */
+.intro {
+  padding: 58px 0 28px;
+  text-align: center;
+}
+
+/*
+ * استایل متن کوتاهِ بالای عنوان اصلی: margin فاصله پایین و حذف فاصله‌های پیش‌فرض اطراف
+ * پاراگراف را کنترل می‌کند؛ color آن را با رنگ اصلی سایت برجسته می‌کند؛ font-size اندازه
+ * کوچک‌تر و font-weight وزن ضخیم‌تری برای تمایز از متن توضیحی ایجاد می‌کند.
+ */
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+/*
+ * تنظیم عنوان اصلی بخش معرفی: margin: 0 فاصله پیش‌فرض تیتر را حذف می‌کند؛ color رنگ تیره و
+ * خوانا می‌دهد؛ font-size با clamp اندازه را متناسب با عرض صفحه بین حداقل 1.7rem و حداکثر
+ * 2.45rem تغییر می‌دهد؛ line-height فاصله عمودی خطوط عنوان را برای خوانایی مناسب تنظیم
+ * می‌کند.
+ */
+.intro h1 {
+  margin: 0;
+  color: #17243b;
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  line-height: 1.5;
+}
+
+/*
+ * کنترل عرض و خوانایی توضیح زیر عنوان: max-width مانع طولانی‌شدن بیش از حد خط‌ها می‌شود؛
+ * margin با auto در دو طرف، متن را وسط‌چین می‌کند و از بالا فاصله می‌دهد؛ line-height
+ * فاصله خطوط را افزایش می‌دهد تا متن فارسی راحت‌تر خوانده شود.
+ */
+.intro-text {
+  max-width: 620px;
+  margin: 10px auto 0;
+  line-height: 2;
+}
+
+
+/*
+ * ساخت پنل ظاهری فرم جست‌وجو: max-width عرض پنل را محدود می‌کند؛ margin آن را وسط‌چین کرده
+ * و از پایین با بخش بعدی فاصله می‌دهد؛ padding فضای داخلی می‌سازد؛ border خط دور پنل،
+ * border-radius گوشه‌های گرد، background سطح سفید نیمه‌شفاف و box-shadow سایه برای جداشدن
+ * پنل از پس‌زمینه ایجاد می‌کنند.
+ */
+.search-panel {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: var(--shadow);
+}
+
+/*
+ * چیدمان اجزای فرم جست‌وجو در یک ردیف: display: flex ورودی، نماد و دکمه را کنار هم قرار
+ * می‌دهد؛ align-items آن‌ها را عمودی وسط‌چین می‌کند؛ gap فاصله ثابت بین اجزای فرم را تعیین
+ * می‌کند.
+ */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/*
+ * تنظیم نماد تزئینی جست‌وجو: color آن را خاکستری کم‌رنگ می‌کند؛ font-size اندازه نماد را
+ * بزرگ‌تر می‌سازد؛ line-height: 1 ارتفاع خط اضافی اطراف نماد را حذف می‌کند تا هم‌ترازی آن
+ * با ورودی بهتر شود.
+ */
+.search-symbol {
+  color: #94a3b8;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/*
+ * تنظیم فیلد ورود نام شهر: flex: 1 فضای خالی ردیف را به ورودی اختصاص می‌دهد؛ min-width: 0
+ * اجازه می‌دهد ورودی در چیدمان Flex کوچک شود و باعث بیرون‌زدگی نشود؛ height ارتفاع ثابت،
+ * padding فاصله داخلی افقی، border و outline حذف کادر پیش‌فرض، color رنگ متن و background:
+ * transparent پس‌زمینه شفاف را تعیین می‌کنند؛ font: inherit فونت را با بقیه صفحه یکسان
+ * می‌کند.
+ */
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  color: #17243b;
+  background: transparent;
+  font: inherit;
+}
+
+/*
+ * تعیین رنگ متن راهنمای داخل ورودی پیش از تایپ کاربر؛ رنگ خاکستری روشن باعث می‌شود
+ * placeholder از مقدار واقعی واردشده کم‌رنگ‌تر دیده شود.
+ */
+.search-form input::placeholder {
+  color: #a0aec0;
+}
+
+/*
+ * تعریف ظاهر مشترک دکمه جست‌وجو و دکمه تغییر واحد دما: border حذف کادر پیش‌فرض،
+ * border-radius گوشه‌های گرد، color و background رنگ نوشته و زمینه، font: inherit هماهنگی
+ * فونت با سایت، font-weight ضخامت متن و cursor: pointer نمایش نشانگر قابل کلیک را فراهم
+ * می‌کنند. transition تغییرات transform، background و opacity را طی 0.2 ثانیه نرم می‌کند
+ * تا واکنش‌های تعاملی ناگهانی نباشند.
+ */
+.search-form button,
+.unit-toggle {
+  border: 0;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, background .2s, opacity .2s;
+}
+
+/*
+ * تنظیم ابعاد و فضای داخلی دکمه ارسال جست‌وجو: min-width حداقل عرض دکمه را حفظ می‌کند تا
+ * متن آن فشرده نشود؛ height ارتفاع را ثابت می‌کند؛ padding فاصله افقی متن از لبه‌های دکمه
+ * را مشخص می‌کند.
+ */
+.search-form button {
+  min-width: 140px;
+  height: 50px;
+  padding: 0 18px;
+}
+
+/*
+ * حالت تعاملی هنگام قرارگرفتن نشانگر روی دکمه جست‌وجو یا تغییر واحد: background رنگ را به
+ * آبی تیره‌تر تغییر می‌دهد و transform آن را یک پیکسل به بالا جابه‌جا می‌کند تا بازخورد
+ * بصری کوتاهی از قابل کلیک بودن دکمه ارائه شود.
+ */
+.search-form button:hover,
+.unit-toggle:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/*
+ * نمایش وضعیت غیرفعال دکمه جست‌وجو، مثلاً هنگام ارسال درخواست: cursor: wait نشانگر انتظار
+ * را نمایش می‌دهد؛ opacity دکمه را کم‌رنگ می‌کند؛ transform: none حرکت حالت hover را خنثی
+ * می‌کند تا دکمه غیرفعال، تعاملی به نظر نرسد.
+ */
+.search-form button:disabled {
+  cursor: wait;
+  opacity: .55;
+  transform: none;
+}
+
+/*
+ * ایجاد فضای ثابت برای پیام وضعیت عملیات جست‌وجو: min-height باعث می‌شود با ظاهر یا
+ * ناپدیدشدن پیام، چیدمان اطراف کمتر جابه‌جا شود؛ margin فاصله آن از فرم و لبه‌ها را تنظیم
+ * می‌کند؛ color و font-size رنگ و اندازه متن وضعیت را تعیین می‌کنند.
+ */
+.status-message {
+  min-height: 26px;
+  margin: 10px 4px 0;
+  color: #64748b;
+  font-size: .9rem;
+}
+
+/*
+ * تغییر رنگ پیام وضعیت در صورت خطا به قرمز تا کاربر بتواند خطا را از پیام‌های عادی تشخیص
+ * دهد.
+ */
+.status-message.error {
+  color: #dc2626;
+}
+
+/*
+ * تغییر رنگ پیام وضعیت در صورت موفقیت به سبز تا نتیجه موفق عملیات به‌وضوح از خطا و پیام
+ * عادی متمایز شود.
+ */
+.status-message.success {
+  color: #15803d;
+}
+
+
+/*
+ * چیدمان بخش جست‌وجوهای اخیر: display: flex اجزا را در ردیف قرار می‌دهد؛ align-items آن‌ها
+ * را عمودی هم‌تراز می‌کند؛ flex-wrap اجازه می‌دهد در کمبود فضا به خط بعد بروند؛ gap فاصله
+ * بین برچسب و دکمه‌ها را می‌سازد؛ padding-top از بخش قبلی فاصله می‌دهد و border-top یک
+ * جداکننده ظریف ایجاد می‌کند.
+ */
+.recent-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/*
+ * تنظیم رنگ و اندازه نوشته راهنمای بخش شهرهای اخیر تا نسبت به نام شهرها نقش برچسب فرعی
+ * داشته باشد.
+ */
+.recent-label {
+  color: #64748b;
+  font-size: .82rem;
+}
+
+/*
+ * قرار دادن دکمه‌های شهرهای جست‌وجوشده اخیر در یک ردیف Flex؛ flex-wrap در عرض کم دکمه‌ها
+ * را به ردیف بعد منتقل می‌کند و gap فاصله منظم بین دکمه‌ها را حفظ می‌کند.
+ */
+.recent-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/*
+ * ساخت ظاهر کپسولی برای هر شهر اخیر: padding فضای داخلی دکمه، border خط دور روشن،
+ * border-radius: 999px شکل بیضی، color رنگ متن، background زمینه ملایم، font: inherit
+ * هماهنگی فونت، font-size اندازه کوچک نوشته و cursor: pointer نشانگر قابل کلیک را تعیین
+ * می‌کنند.
+ */
+.recent-city-button {
+  padding: 6px 11px;
+  border: 1px solid #dbe5f3;
+  border-radius: 999px;
+  color: #31527f;
+  background: #f5f8fd;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+
+/*
+ * ساخت پنل انتخاب شهر هنگامی که جست‌وجو چند نتیجه مشابه برمی‌گرداند: margin فاصله بیرونی،
+ * padding فضای داخلی، border و border-radius قاب و گوشه‌های گرد، background سطح سفید و
+ * box-shadow سایه پنل را مشخص می‌کنند.
+ */
+.city-picker-section {
+  margin: 28px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/*
+ * تنظیم عنوان پنل انتخاب شهر: margin فاصله پیش‌فرض را حذف و فاصله پایین عنوان تا گزینه‌ها
+ * را تعیین می‌کند؛ font-size اندازه عنوان را مشخص می‌کند.
+ */
+.city-picker-section h2 {
+  margin: 0 0 15px;
+  font-size: 1.08rem;
+}
+
+/*
+ * چیدمان گزینه‌های شهر به صورت شبکه‌ای واکنش‌گرا: display: grid شبکه را فعال می‌کند؛
+ * repeat همراه auto-fit تعداد ستون‌ها را با فضای موجود تطبیق می‌دهد؛ minmax حداقل عرض هر
+ * گزینه را 210 پیکسل قرار می‌دهد و اجازه می‌دهد ستون‌ها فضای باقی‌مانده را تقسیم کنند؛ gap
+ * فاصله بین خانه‌های شبکه را تعیین می‌کند.
+ */
+.city-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+/*
+ * تعریف ظاهر و رفتار هر گزینه شهر: padding فضای داخلی قابل کلیک، border و border-radius
+ * قاب و گوشه‌ها، text-align: right هم‌راستایی متن فارسی به راست، color و background رنگ
+ * متن و سطح، font: inherit هماهنگی قلم، cursor: pointer نشانگر کلیک و transition تغییر نرم
+ * رنگ کادر و زمینه هنگام تعامل را فراهم می‌کنند.
+ */
+.city-option {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: right;
+  color: #24334c;
+  background: #fbfdff;
+  font: inherit;
+  cursor: pointer;
+  transition: border .2s, background .2s;
+}
+
+/*
+ * حالت hover گزینه شهر: border-color کادر را آبی روشن و background سطح گزینه را آبی بسیار
+ * کم‌رنگ می‌کند تا گزینه‌ای که نشانگر روی آن قرار دارد مشخص شود.
+ */
+.city-option:hover {
+  border-color: #93b4f7;
+  background: #f2f7ff;
+}
+
+/*
+ * قرار دادن نام شهر و توضیح تکمیلی هر گزینه در سطرهای جدا: display: block باعث می‌شود هر
+ * دو عنصر تمام عرض سطر خود را بگیرند و متن زیر هم نمایش داده شود.
+ */
+.city-option strong,
+.city-option span {
+  display: block;
+}
+
+/*
+ * استایل توضیح ثانویه زیر نام شهر: margin-top فاصله‌ای از نام شهر ایجاد می‌کند؛ color آن
+ * را با رنگ متن فرعی هماهنگ می‌کند؛ font-size اندازه را کوچک‌تر می‌کند تا نام شهر اولویت
+ * دیداری داشته باشد.
+ */
+.city-option span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+
+/*
+ * چیدمان مشترک عنوان بخش وضعیت فعلی و عنوان پیش‌بینی: Flex عناصر عنوان و کنترل‌های کناری
+ * را در یک ردیف قرار می‌دهد؛ align-items آن‌ها را عمودی وسط‌چین می‌کند؛ justify-content:
+ * space-between دو طرف ردیف را از هم جدا می‌کند؛ gap حداقل فاصله بین آن‌ها را حفظ می‌کند.
+ */
+.section-heading,
+.forecast-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/*
+ * یکسان‌سازی تیترهای بخش وضعیت فعلی و پیش‌بینی: margin پیش‌فرض تیتر را حذف می‌کند و
+ * font-size اندازه مشخصی برای سلسله‌مراتب عنوان‌ها می‌دهد.
+ */
+.section-heading h2,
+.forecast-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+/*
+ * تنظیم فاصله داخلی و رنگ پیش‌فرض دکمه تغییر واحد دما: padding اندازه ناحیه قابل کلیک را
+ * افزایش می‌دهد؛ color آبی تیره برای نوشته و background آبی روشن برای زمینه انتخاب می‌کند
+ * تا این کنترل از دکمه اصلی جست‌وجو متمایز باشد.
+ */
+.unit-toggle {
+  padding: 9px 14px;
+  color: #1e40af;
+  background: #e5edff;
+}
+
+/*
+ * در حالت قرارگرفتن نشانگر روی دکمه تغییر واحد، رنگ نوشته سفید می‌شود تا با تغییر زمینه‌ای
+ * که در قانون hover مشترک تعریف شده کنتراست مناسبی داشته باشد.
+ */
+.unit-toggle:hover {
+  color: #fff;
+}
+
+/*
+ * ایجاد فاصله از بخش قبلی پیش از نمایش اطلاعات آب‌وهوا؛ margin-top محتوای وضعیت هوا را از
+ * پنل جست‌وجو یا بخش بالایی جدا می‌کند.
+ */
+.weather-section {
+  margin-top: 36px;
+}
+
+
+/*
+ * ساخت کارت بزرگ نمایش آب‌وهوای فعلی: margin-top فاصله از عنوان بخش، padding واکنش‌گرا
+ * فضای داخلی متناسب با عرض صفحه، border-radius گوشه‌های گرد و color متن سفید را تعیین
+ * می‌کنند؛ box-shadow سایه آبی برای برجسته‌شدن کارت ایجاد می‌کند؛ transition تغییر رنگ
+ * پس‌زمینه بین حالت روز و شب را نرم می‌سازد.
+ */
+.current-card {
+  margin-top: 18px;
+  padding: clamp(22px, 4vw, 38px);
+  border-radius: 28px;
+  color: #fff;
+  box-shadow: 0 22px 55px rgba(29, 78, 216, .18);
+  transition: background .3s ease;
+}
+
+/*
+ * پس‌زمینه کارت وضعیت فعلی در حالت روز: گرادیان خطی با زاویه 120 درجه از آبی به آبی آسمانی
+ * ساخته می‌شود؛ این کلاس ظاهر روزانه کارت را از حالت شب متمایز می‌کند.
+ */
+.current-card.day-mode {
+  background: linear-gradient(120deg, #2563eb 0%, #38bdf8 100%);
+}
+
+/*
+ * پس‌زمینه کارت وضعیت فعلی در حالت شب: گرادیان خطی از سرمه‌ای تیره به خاکستری مایل به آبی
+ * ساخته می‌شود تا ظاهر آرام‌تر و تیره‌تری برای شب فراهم شود.
+ */
+.current-card.night-mode {
+  background: linear-gradient(120deg, #172554 0%, #334155 100%);
+}
+
+/*
+ * چیدمان ردیف بالایی کارت آب‌وهوا که اطلاعات مکان و نماد وضعیت را در بر می‌گیرد: display:
+ * flex عناصر را کنار هم می‌چیند؛ align-items آن‌ها را عمودی وسط‌چین می‌کند؛
+ * justify-content دو سمت ردیف را از هم دور می‌کند؛ gap از فشرده‌شدن عناصر و چسبیدن آن‌ها
+ * به هم جلوگیری می‌کند.
+ */
+.current-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/*
+ * تنظیم نوشته‌های مکان و کشور داخل کارت رنگی: margin: 0 فاصله پیش‌فرض پاراگراف‌ها را حذف
+ * می‌کند؛ color سفید نیمه‌شفاف انتخاب می‌کند تا این اطلاعات از عنوان و دمای اصلی
+ * کم‌اهمیت‌تر دیده شوند.
+ */
+.current-location-label,
+.current-country {
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+}
+
+/*
+ * تنظیم عنوان نام شهر در کارت آب‌وهوا: margin فاصله بالا و پایین تیتر را کنترل می‌کند؛
+ * font-size اندازه عنوان شهر را برای خوانایی روی پس‌زمینه رنگی افزایش می‌دهد.
+ */
+.current-card h3 {
+  margin: 5px 0;
+  font-size: 1.65rem;
+}
+
+/*
+ * چیدمان نماد آب‌وهوا و توضیح متنی آن: display: flex آن‌ها را در کنار هم می‌چیند؛
+ * align-items وسط‌چین عمودی و gap فاصله بین نماد و شرح وضعیت را تعیین می‌کند.
+ */
+.weather-symbol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/*
+ * افزایش اندازه آیکون یا نماد وضعیت آب‌وهوا تا در کارت فعلی به‌راحتی دیده شود؛ font-size
+ * اندازه نماد متنی یا ایموجی را تعیین می‌کند.
+ */
+.current-icon {
+  font-size: 3.5rem;
+}
+
+/*
+ * پررنگ‌کردن توضیح وضعیت آب‌وهوا مانند آفتابی یا بارانی؛ font-weight: 700 وزن نوشته را
+ * افزایش می‌دهد تا کنار نماد به‌خوبی خوانده شود.
+ */
+.current-description {
+  font-weight: 700;
+}
+
+/*
+ * چیدمان دمای فعلی و اطلاعات دمایی مرتبط در یک ردیف: display: flex عناصر را کنار هم قرار
+ * می‌دهد؛ align-items: baseline خط مبنای نوشته‌ها را هماهنگ می‌کند؛ flex-wrap اجازه شکستن
+ * به خط بعد را در صفحه باریک می‌دهد؛ gap فاصله عناصر و margin-top فاصله ردیف از محتوای
+ * بالاتر را تنظیم می‌کنند.
+ */
+.temperature-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/*
+ * نمایش برجسته عدد دمای فعلی: font-size با clamp در نمایشگرهای مختلف از 3.2rem تا 5.3rem
+ * تغییر می‌کند؛ font-weight: 800 عدد را بسیار ضخیم می‌کند؛ line-height: 1 ارتفاع خط اضافی
+ * را حذف می‌کند؛ letter-spacing فاصله حروف/اعداد را کمی فشرده می‌کند تا عدد بزرگ منسجم
+ * بماند.
+ */
+.current-temperature {
+  font-size: clamp(3.2rem, 9vw, 5.3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+/*
+ * تنظیم اندازه و جایگاه نماد واحد دما مانند °C یا °F: font-size واحد را کوچک‌تر از عدد
+ * اصلی نگه می‌دارد؛ vertical-align: top آن را نسبت به خط متن به سمت بالای عدد تراز می‌کند.
+ */
+.temperature-unit {
+  font-size: 1.8rem;
+  vertical-align: top;
+}
+
+/*
+ * تعیین رنگ متن دمای احساسی در کارت؛ سفید نیمه‌شفاف آن را خوانا نگه می‌دارد اما نسبت به
+ * عدد دمای اصلی اولویت بصری کمتری می‌دهد.
+ */
+.feels-like {
+  color: rgba(255, 255, 255, .86);
+}
+
+/*
+ * سفید خالص‌کردن بخش پررنگ دمای احساسی، مانند مقدار عددی آن، برای تأکید بیشتر بر مقدار مهم
+ * داخل عبارت.
+ */
+.feels-like strong {
+  color: #fff;
+}
+
+/*
+ * چیدمان مجموعه جزئیات تکمیلی آب‌وهوا مانند رطوبت و باد: Flex عناصر را در ردیف می‌چیند؛
+ * flex-wrap اجازه انتقال به سطر بعد را می‌دهد؛ gap فاصله بین کارتک‌ها و margin-top فاصله
+ * مجموعه از اطلاعات دمایی را مشخص می‌کند.
+ */
+.current-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/*
+ * ساخت هر کاشی کوچک جزئیات آب‌وهوا: display: grid چیدمان دو ستونه برای آیکون و متن
+ * می‌سازد؛ grid-template-columns اندازه ستون آیکون را به اندازه محتوا و ستون متن را به
+ * فضای باقی‌مانده می‌دهد؛ align-items محتوا را عمودی وسط‌چین می‌کند؛ column-gap فاصله دو
+ * ستون را تعیین می‌کند؛ min-width حداقل عرض کاشی، padding فضای داخلی، border قاب
+ * نیمه‌شفاف، border-radius گوشه‌های گرد و background سفید شفاف برای ایجاد لایه‌ای ظریف روی
+ * کارت اصلی را فراهم می‌کنند.
+ */
+.detail-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 9px;
+  min-width: 145px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .13);
+}
+
+/*
+ * قرار دادن آیکون جزئیات در دو ردیف شبکه با grid-row: span 2 تا کنار عنوان و مقدار همان
+ * ویژگی قرار گیرد؛ font-size اندازه آیکون را تعیین می‌کند.
+ */
+.detail-icon {
+  grid-row: span 2;
+  font-size: 1.35rem;
+}
+
+/*
+ * نمایش برچسب هر ویژگی آب‌وهوا با سفید نیمه‌شفاف و اندازه کوچک؛ این ترکیب برچسب را از
+ * مقدار اصلی که در strong نمایش داده می‌شود متمایز می‌کند.
+ */
+.detail-label {
+  color: rgba(255, 255, 255, .75);
+  font-size: .78rem;
+}
+
+/*
+ * تعیین رنگ سفید خالص برای مقدار اصلی هر ویژگی در کاشی جزئیات تا مقدار از برچسب کم‌رنگ‌تر
+ * واضح‌تر باشد.
+ */
+.detail-item strong {
+  color: #fff;
+}
+
+
+/*
+ * تنظیم فاصله عمودی عنوان پیش‌بینی هفتگی از کارت وضعیت فعلی و فاصله آن از شبکه کارت‌ها؛
+ * margin بالا و پایین را هم‌زمان مشخص می‌کند.
+ */
+.forecast-heading {
+  margin: 42px 0 16px;
+}
+
+/*
+ * ساخت برچسب کپسولی کنار عنوان پیش‌بینی: padding فضای داخلی، border-radius شکل کاملاً گرد،
+ * background زمینه آبی-خاکستری روشن و font-size اندازه متن کوچک را تعیین می‌کنند.
+ */
+.forecast-caption {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8eef8;
+  font-size: .82rem;
+}
+
+/*
+ * ساخت شبکه کارت‌های پیش‌بینی هفت‌روزه: display: grid چیدمان شبکه‌ای را فعال می‌کند؛
+ * repeat(7, minmax(0, 1fr)) هفت ستون هم‌اندازه می‌سازد و minmax(0, 1fr) اجازه می‌دهد
+ * ستون‌ها بدون تحمیل حداقل عرض محتوایی از فضای موجود سهم بگیرند؛ gap فاصله بین کارت‌ها را
+ * تعیین می‌کند. در قوانین media query تعداد ستون‌ها برای نمایشگرهای کوچک‌تر تغییر می‌کند.
+ */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/*
+ * ساخت ظاهر هر کارت روزانه پیش‌بینی: min-width: 0 مانع تحمیل عرض اضافی توسط محتوای داخلی
+ * می‌شود؛ padding فاصله محتوا از لبه‌ها، border قاب، border-radius گوشه‌های گرد،
+ * text-align: center وسط‌چین‌شدن محتوا، background سطح سفید و box-shadow سایه ملایم برای
+ * جداشدن کارت از پس‌زمینه را تعیین می‌کنند.
+ */
+.forecast-card {
+  min-width: 0;
+  padding: 17px 10px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  text-align: center;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(27, 47, 79, .045);
+}
+
+/*
+ * استایل نام روز در کارت پیش‌بینی: color رنگ متن ثانویه، font-size اندازه نوشته و
+ * font-weight: 700 ضخامت بیشتر را برای مشخص‌شدن نام روز تنظیم می‌کنند.
+ */
+.forecast-day {
+  color: #53647d;
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+/*
+ * نمایش نماد وضعیت هر روز به شکل بلوکی مستقل: display: block باعث قرارگیری در سطر جدا
+ * می‌شود؛ margin فاصله بالا و پایین نماد را تنظیم می‌کند؛ font-size اندازه نماد را افزایش
+ * می‌دهد.
+ */
+.forecast-icon {
+  display: block;
+  margin: 13px 0;
+  font-size: 2rem;
+}
+
+/*
+ * تنظیم متن توضیح وضعیت روزانه: min-height حداقل فضای عمودی رزروشده را نگه می‌دارد تا
+ * کارت‌ها هم‌تراز بمانند؛ color رنگ فرعی و font-size اندازه کوچک توضیح را مشخص می‌کند.
+ */
+.forecast-description {
+  min-height: 24px;
+  color: #718096;
+  font-size: .72rem;
+}
+
+/*
+ * چیدمان دمای کمینه و بیشینه هر روز: display: flex آن‌ها را در یک ردیف می‌گذارد؛
+ * justify-content: center کل گروه را وسط‌چین می‌کند؛ gap فاصله دو مقدار و margin-top فاصله
+ * از توضیحات قبلی را می‌سازد؛ font-size و font-weight اندازه و ضخامت اعداد را تعیین
+ * می‌کنند.
+ */
+.forecast-temperatures {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+/*
+ * کم‌رنگ‌کردن مقدار دمای کمینه با خاکستری روشن تا از مقدار دمای اصلی/بیشینه متمایز شود و
+ * هر دو مقدار به‌راحتی قابل مقایسه باشند.
+ */
+.forecast-min {
+  color: #94a3b8;
+}
+
+/*
+ * تنظیم نمایش احتمال یا اطلاعات بارش در کارت پیش‌بینی: margin فاصله عمودی و حذف فاصله افقی
+ * پیش‌فرض، color آبی مرتبط با بارش و font-size اندازه متن را تعیین می‌کنند.
+ */
+.forecast-rain {
+  margin: 12px 0 0;
+  color: #3982d8;
+  font-size: .78rem;
+}
+
+/*
+ * تنظیم یادداشت منبع داده‌های آب‌وهوا: margin فاصله آن از شبکه پیش‌بینی و لبه‌ها را مشخص
+ * می‌کند؛ font-size کوچک باعث می‌شود این توضیح در نقش اطلاعات تکمیلی باقی بماند.
+ */
+.data-source-note {
+  margin: 16px 2px 0;
+  font-size: .82rem;
+}
+
+
+/*
+ * کلاس کمکی برای مخفی‌کردن کامل هر بخش در مواقعی که نباید نمایش داده شود؛ display: none
+ * عنصر را از جریان چیدمان خارج می‌کند و !important باعث می‌شود این قانون در برابر قواعد
+ * معمول display اولویت داشته باشد.
+ */
+.hidden {
+  display: none !important;
+}
+
+
+/*
+ * کلاس دسترس‌پذیری برای مخفی‌کردن بصری متن از صفحه، بدون حذف آن از ساختار قابل خواندن توسط
+ * صفحه‌خوان: position: absolute عنصر را از جریان عادی خارج می‌کند؛ width و height و
+ * padding و margin آن را به یک ناحیه بسیار کوچک تبدیل می‌کنند؛ overflow محتوای بیرون‌زده
+ * را می‌پوشاند؛ clip ناحیه قابل نمایش را برش می‌دهد؛ white-space از شکستن متن جلوگیری
+ * می‌کند؛ border کادر را حذف می‌کند. این روش برای برچسب‌های کمکی فرم و کاربران فناوری‌های
+ * کمکی مفید است.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/*
+ * چیدمان پاورقی صفحه: display: flex اجزای پاورقی را در یک ردیف می‌چیند؛ justify-content
+ * آن‌ها را در دو سمت قرار می‌دهد؛ gap فاصله بین اجزا را حفظ می‌کند؛ margin فاصله بیرونی از
+ * محتوا و پایین صفحه، padding-top فضای بالای پاورقی و border-top خط جداکننده را ایجاد
+ * می‌کنند؛ font-size اندازه متن پاورقی را کوچک نگه می‌دارد.
+ */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 55px 0 25px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: .78rem;
+}
+
+
+/*
+ * قوانین واکنش‌گرا برای نمایشگرهایی با عرض حداکثر 900 پیکسل؛ در این محدوده تعداد ستون‌های
+ * پیش‌بینی از هفت به چهار کاهش می‌یابد تا کارت‌ها فضای کافی برای نمایش محتوا داشته باشند و
+ * فشرده نشوند.
+ */
+@media (max-width: 900px) {
+  /*
+ * در breakpoint نمایشگرهای حداکثر 900 پیکسل، این قانون نسخه واکنش‌گرای جزء را تنظیم
+ * می‌کند: ساخت شبکه کارت‌های پیش‌بینی هفت‌روزه: display: grid چیدمان شبکه‌ای را فعال
+ * می‌کند؛ repeat(7, minmax(0, 1fr)) هفت ستون هم‌اندازه می‌سازد و minmax(0, 1fr) اجازه
+ * می‌دهد ستون‌ها بدون تحمیل حداقل عرض محتوایی از فضای موجود سهم بگیرند؛ gap فاصله بین
+ * کارت‌ها را تعیین می‌کند. در قوانین media query تعداد ستون‌ها برای نمایشگرهای کوچک‌تر
+ * تغییر می‌کند.
+ */
+  .forecast-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/*
+ * قوانین واکنش‌گرا برای موبایل و نمایشگرهایی با عرض حداکثر 600 پیکسل؛ این بخش عرض قاب،
+ * ارتفاع سربرگ، فاصله‌ها و چیدمان فرم و کارت‌های آب‌وهوا را متناسب با صفحه باریک تنظیم
+ * می‌کند. همچنین برخی نوشته‌ها و نمادهای غیرضروری پنهان می‌شوند و کارت‌های پیش‌بینی به
+ * چیدمان فشرده و عمودی تبدیل می‌شوند تا نیاز به اسکرول افقی نباشد.
+ */
+@media (max-width: 600px) {
+  /*
+ * در breakpoint موبایل با عرض حداکثر 600 پیکسل، این قانون نسخه مناسب صفحه باریک را تنظیم
+ * می‌کند: تعیین قاب اصلی محتوای سایت: width با تابع min عرض را حداکثر روی 1120 پیکسل نگه
+ * می‌دارد و در صفحه‌های باریک‌تر، 40 پیکسل از عرض قابل مشاهده را برای حاشیه‌های دو طرف
+ * کنار می‌گذارد. margin: 0 auto قاب را به‌صورت افقی در مرکز صفحه قرار می‌دهد.
+ */
+  .page-shell {
+    width: min(100% - 28px, 520px);
+  }
+
+  /*
+ * چیدمان نوار بالایی سایت: min-height ارتفاع حداقلی 82 پیکسل را تضمین می‌کند؛ display:
+ * flex عناصر داخلی را در یک ردیف قرار می‌دهد؛ align-items آن‌ها را در راستای عمودی وسط‌چین
+ * می‌کند؛ justify-content: space-between دو سمت نوار را از هم دور می‌کند؛ border-bottom یک
+ * خط ظریف برای جداکردن سربرگ از محتوای صفحه می‌سازد.
+ */
+  .topbar {
+    min-height: 68px;
+  }
+
+  /*
+ * متن توضیحی کنار برند در سربرگ؛ در حالت موبایل با display: none پنهان می‌شود تا فضای
+ * محدود نوار بالایی برای نام برند و سایر عناصر ضروری باقی بماند.
+ */
+  .topbar-caption {
+    display: none;
+  }
+
+  /*
+ * تنظیم بخش معرفی بالای صفحه: padding در بالا و پایین فضای تنفس ایجاد می‌کند و در پایین
+ * فاصله کمتری نسبت به بالای بخش می‌گذارد؛ text-align: center عنوان و توضیحات معرفی را
+ * وسط‌چین می‌کند.
+ */
+  .intro {
+    padding-top: 38px;
+  }
+
+  /*
+ * ساخت پنل ظاهری فرم جست‌وجو: max-width عرض پنل را محدود می‌کند؛ margin آن را وسط‌چین کرده
+ * و از پایین با بخش بعدی فاصله می‌دهد؛ padding فضای داخلی می‌سازد؛ border خط دور پنل،
+ * border-radius گوشه‌های گرد، background سطح سفید نیمه‌شفاف و box-shadow سایه برای جداشدن
+ * پنل از پس‌زمینه ایجاد می‌کنند.
+ */
+  .search-panel {
+    padding: 12px;
+  }
+
+  /*
+ * چیدمان اجزای فرم جست‌وجو در یک ردیف: display: flex ورودی، نماد و دکمه را کنار هم قرار
+ * می‌دهد؛ align-items آن‌ها را عمودی وسط‌چین می‌کند؛ gap فاصله ثابت بین اجزای فرم را تعیین
+ * می‌کند.
+ */
+  .search-form {
+    gap: 7px;
+  }
+
+  /*
+ * تنظیم ابعاد و فضای داخلی دکمه ارسال جست‌وجو: min-width حداقل عرض دکمه را حفظ می‌کند تا
+ * متن آن فشرده نشود؛ height ارتفاع را ثابت می‌کند؛ padding فاصله افقی متن از لبه‌های دکمه
+ * را مشخص می‌کند.
+ */
+  .search-form button {
+    min-width: 105px;
+    padding: 0 10px;
+    font-size: .82rem;
+  }
+
+  /*
+ * تنظیم نماد تزئینی جست‌وجو: color آن را خاکستری کم‌رنگ می‌کند؛ font-size اندازه نماد را
+ * بزرگ‌تر می‌سازد؛ line-height: 1 ارتفاع خط اضافی اطراف نماد را حذف می‌کند تا هم‌ترازی آن
+ * با ورودی بهتر شود.
+ */
+  .search-symbol {
+    display: none;
+  }
+
+  /*
+ * چیدمان ردیف بالایی کارت آب‌وهوا که اطلاعات مکان و نماد وضعیت را در بر می‌گیرد: display:
+ * flex عناصر را کنار هم می‌چیند؛ align-items آن‌ها را عمودی وسط‌چین می‌کند؛
+ * justify-content دو سمت ردیف را از هم دور می‌کند؛ gap از فشرده‌شدن عناصر و چسبیدن آن‌ها
+ * به هم جلوگیری می‌کند.
+ */
+  .current-card-top {
+    align-items: flex-start;
+  }
+
+  /*
+ * چیدمان نماد آب‌وهوا و توضیح متنی آن: display: flex آن‌ها را در کنار هم می‌چیند؛
+ * align-items وسط‌چین عمودی و gap فاصله بین نماد و شرح وضعیت را تعیین می‌کند.
+ */
+  .weather-symbol-wrap {
+    flex-direction: column;
+    gap: 3px;
+    text-align: center;
+  }
+
+  /*
+ * افزایش اندازه آیکون یا نماد وضعیت آب‌وهوا تا در کارت فعلی به‌راحتی دیده شود؛ font-size
+ * اندازه نماد متنی یا ایموجی را تعیین می‌کند.
+ */
+  .current-icon {
+    font-size: 2.7rem;
+  }
+
+  /*
+ * پررنگ‌کردن توضیح وضعیت آب‌وهوا مانند آفتابی یا بارانی؛ font-weight: 700 وزن نوشته را
+ * افزایش می‌دهد تا کنار نماد به‌خوبی خوانده شود.
+ */
+  .current-description {
+    font-size: .8rem;
+  }
+
+  /*
+ * تنظیم عنوان نام شهر در کارت آب‌وهوا: margin فاصله بالا و پایین تیتر را کنترل می‌کند؛
+ * font-size اندازه عنوان شهر را برای خوانایی روی پس‌زمینه رنگی افزایش می‌دهد.
+ */
+  .current-card h3 {
+    font-size: 1.3rem;
+  }
+
+  /*
+ * ساخت شبکه کارت‌های پیش‌بینی هفت‌روزه: display: grid چیدمان شبکه‌ای را فعال می‌کند؛
+ * repeat(7, minmax(0, 1fr)) هفت ستون هم‌اندازه می‌سازد و minmax(0, 1fr) اجازه می‌دهد
+ * ستون‌ها بدون تحمیل حداقل عرض محتوایی از فضای موجود سهم بگیرند؛ gap فاصله بین کارت‌ها را
+ * تعیین می‌کند. در قوانین media query تعداد ستون‌ها برای نمایشگرهای کوچک‌تر تغییر می‌کند.
+ */
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /*
+ * ساخت ظاهر هر کارت روزانه پیش‌بینی: min-width: 0 مانع تحمیل عرض اضافی توسط محتوای داخلی
+ * می‌شود؛ padding فاصله محتوا از لبه‌ها، border قاب، border-radius گوشه‌های گرد،
+ * text-align: center وسط‌چین‌شدن محتوا، background سطح سفید و box-shadow سایه ملایم برای
+ * جداشدن کارت از پس‌زمینه را تعیین می‌کنند.
+ */
+  .forecast-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+    padding: 12px 15px;
+  }
+
+  /*
+ * نمایش نماد وضعیت هر روز به شکل بلوکی مستقل: display: block باعث قرارگیری در سطر جدا
+ * می‌شود؛ margin فاصله بالا و پایین نماد را تنظیم می‌کند؛ font-size اندازه نماد را افزایش
+ * می‌دهد.
+ */
+  .forecast-icon {
+    margin: 0;
+  }
+
+  /*
+ * تنظیم متن توضیح وضعیت روزانه: min-height حداقل فضای عمودی رزروشده را نگه می‌دارد تا
+ * کارت‌ها هم‌تراز بمانند؛ color رنگ فرعی و font-size اندازه کوچک توضیح را مشخص می‌کند.
+ */
+  .forecast-description {
+    display: none;
+  }
+
+  /*
+ * چیدمان دمای کمینه و بیشینه هر روز: display: flex آن‌ها را در یک ردیف می‌گذارد؛
+ * justify-content: center کل گروه را وسط‌چین می‌کند؛ gap فاصله دو مقدار و margin-top فاصله
+ * از توضیحات قبلی را می‌سازد؛ font-size و font-weight اندازه و ضخامت اعداد را تعیین
+ * می‌کنند.
+ */
+  .forecast-temperatures {
+    margin: 0;
+  }
+
+  /*
+ * تنظیم نمایش احتمال یا اطلاعات بارش در کارت پیش‌بینی: margin فاصله عمودی و حذف فاصله افقی
+ * پیش‌فرض، color آبی مرتبط با بارش و font-size اندازه متن را تعیین می‌کنند.
+ */
+  .forecast-rain {
+    margin: 0;
+    text-align: left;
+  }
+
+  /*
+ * چیدمان پاورقی صفحه: display: flex اجزای پاورقی را در یک ردیف می‌چیند؛ justify-content
+ * آن‌ها را در دو سمت قرار می‌دهد؛ gap فاصله بین اجزا را حفظ می‌کند؛ margin فاصله بیرونی از
+ * محتوا و پایین صفحه، padding-top فضای بالای پاورقی و border-top خط جداکننده را ایجاد
+ * می‌کنند؛ font-size اندازه متن پاورقی را کوچک نگه می‌دارد.
+ */
+  .footer {
+    flex-direction: column;
+  }
+}

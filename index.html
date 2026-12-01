@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نمایش وضعیت فعلی هوا و پیش‌بینی هفت روز شهرهای جهان">
+  <title>هوای شهر من | وضعیت آب‌وهوا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="صفحه اصلی">
+        <span class="brand-icon" aria-hidden="true">☀</span>
+        <span>هوای شهر من</span>
+      </a>
+      <span class="topbar-caption">پیش‌بینی ساده و دقیق آب‌وهوا</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">آب‌وهوای اطراف جهان</p>
+        <h1>هوای کدام شهر را می‌خواهید؟</h1>
+        <p class="intro-text">نام شهر را فارسی یا انگلیسی وارد کنید تا وضعیت فعلی و پیش‌بینی هفت روز آینده را ببینید.</p>
+      </section>
+
+      <section class="search-panel" aria-label="جستجوی شهر">
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="city-input">نام شهر</label>
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="city-input" name="city" type="search" placeholder="مثلاً تهران، تبریز یا Berlin" autocomplete="off">
+          <button id="search-button" type="submit">جستجوی شهر</button>
+        </form>
+        <p id="status-message" class="status-message" role="status" aria-live="polite">برای شروع، نام یک شهر را جستجو کنید.</p>
+        <div id="recent-section" class="recent-section hidden">
+          <span class="recent-label">جستجوهای اخیر:</span>
+          <div id="recent-cities" class="recent-cities"></div>
+        </div>
+      </section>
+
+      <section id="city-picker-section" class="city-picker-section hidden" aria-labelledby="city-picker-title">
+        <h2 id="city-picker-title">کدام شهر را در نظر دارید؟</h2>
+        <div id="city-options" class="city-options"></div>
+      </section>
+
+      <section id="weather-section" class="weather-section hidden" aria-label="اطلاعات آب‌وهوا">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">گزارش آب‌وهوا</p>
+            <h2>وضعیت فعلی</h2>
+          </div>
+          <button id="unit-toggle" class="unit-toggle" type="button" aria-label="تغییر واحد دما">نمایش با °F</button>
+        </div>
+
+        <article id="current-card" class="current-card day-mode">
+          <div class="current-card-top">
+            <div>
+              <p class="current-location-label">موقعیت انتخاب‌شده</p>
+              <h3 id="current-city">—</h3>
+              <p id="current-country" class="current-country">—</p>
+            </div>
+            <div class="weather-symbol-wrap">
+              <span id="current-icon" class="current-icon" aria-hidden="true">☀️</span>
+              <span id="current-description" class="current-description">—</span>
+            </div>
+          </div>
+
+          <div class="temperature-row">
+            <div>
+              <span id="current-temperature" class="current-temperature">—</span>
+              <span id="temperature-unit" class="temperature-unit">°C</span>
+            </div>
+            <p class="feels-like">احساس می‌شود: <strong id="feels-temperature">—</strong><span id="feels-unit">°C</span></p>
+          </div>
+
+          <div class="current-details">
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">💧</span>
+              <span class="detail-label">رطوبت</span>
+              <strong id="humidity-value">—</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">💨</span>
+              <span class="detail-label">سرعت باد</span>
+              <strong id="wind-value">—</strong>
+            </div>
+          </div>
+        </article>
+
+        <div class="forecast-heading">
+          <div>
+            <p class="eyebrow">نگاهی به روزهای آینده</p>
+            <h2>پیش‌بینی هفت روز آینده</h2>
+          </div>
+          <span class="forecast-caption">۷ روز</span>
+        </div>
+        <div id="forecast-grid" class="forecast-grid"></div>
+        <p id="data-source-note" class="data-source-note"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>اطلاعات هواشناسی از Open-Meteo</span>
+      <span>ساخته‌شده با HTML، CSS و JavaScript</span>
+    </footer>
+  </div>
+</body>
+</html>
