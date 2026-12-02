@@ -48,7 +48,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(148, 163, 184, .22);
+  
 }
 
 /* این بخش مربوط به ظاهر و چیدمان نام یا نشان متنی برند است.
@@ -58,11 +58,19 @@ body {
   align-items: center;
   gap: 10px;
   color: #17243b;
-  text-decoration: none;
+  text-decoration: none !important;
   font-weight: 800;
   font-size: 1.12rem;
+  
 }
 
+.brand-title {
+    color: #17243b;
+    font-weight: 800;
+    font-size: 1.12rem;
+    text-decoration: none;
+    border: none;
+}
 /* این بخش مربوط به قاب مربعی آیکون برند است.
  * با این تنظیمات، ظاهر و چیدمان صفحه مرتب‌تر و خواناتر می‌شود. */
 .brand-icon {
@@ -74,6 +82,11 @@ body {
   color: #fff;
   background: linear-gradient(135deg, #dec587, #dfa982);
   font-size: 1.35rem;
+  border-bottom: none;
+  text-decoration: none !important;
+  border: none !important;
+  box-shadow: none !important;
+
 }
 
 /* این بخش مربوط به رنگ متن‌های فرعی در بخش‌های مختلف رابط است.
