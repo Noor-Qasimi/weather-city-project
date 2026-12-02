@@ -1,6 +1,9 @@
 // آدرس پایه دو سرویس مورد استفاده در پروژه
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+// حالت اجرا: mock برای داده نمونه و real برای سرویس واقعی
+//const API_MODE = "mock";
+const API_MODE = "real";
 const CACHE_DURATION = 30 * 60 * 1000;
 
 // نگاشت واحد کدهای هواشناسی به توضیح و نماد فارسی
